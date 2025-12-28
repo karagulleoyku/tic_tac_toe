@@ -13,14 +13,12 @@ def run_benchmark():
     mm_nodes, ab_nodes = [], []
 
     for d in depths:
-        # Minimax
         stats = MMStats()
         start = time.perf_counter()
         minimax(initial_state(), d, MAX_PLAYER, stats)
         mm_time.append(time.perf_counter() - start)
         mm_nodes.append(stats.nodes)
 
-        # Alpha-Beta
         stats = ABStats()
         start = time.perf_counter()
         alphabeta(initial_state(), d, -999, 999, MAX_PLAYER, stats)
